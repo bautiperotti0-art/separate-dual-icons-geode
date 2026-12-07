@@ -126,14 +126,15 @@ class $modify(MyProfilePage, ProfilePage) {
                     }
                 };
 
-                if (auto shipBtn = typeinfo_cast<CCMenuItemSpriteExtra*>(menu->getChildByID("player-ship"))) {
+                                if (auto shipBtn = typeinfo_cast<CCMenuItemSpriteExtra*>(menu->getChildByID("player-ship"))) {
                     if (!m_fields->origShipSelector) {
-                        m_fields->origShipTarget = shipBtn->getTarget();
-                        m_fields->origShipSelector = shipBtn->getSelector();
+                        m_fields->origShipTarget = shipBtn->m_pListener;
+                        m_fields->origShipSelector = shipBtn->m_pfnSelector;
                         shipBtn->setTarget(this, menu_selector(MyProfilePage::onCustomToggleShip));
                     }
                     initIcon(shipBtn, GM->getPlayerShip(), IconType::Ship);
                 }
+
 
                 initIcon(menu->getChildByID("player-icon"), GM->getPlayerFrame(), IconType::Cube);
                 initIcon(menu->getChildByID("player-ball"), GM->getPlayerBall(), IconType::Ball);
